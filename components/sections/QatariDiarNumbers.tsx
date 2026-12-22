@@ -18,7 +18,7 @@ const INTRO = {
 /**
  * Qatari Diar in numbers. Since the 18 Nov review (Omnia #80: the scroll-driven version was hard to read) a still
  * section: the Qatari Diar logo and an intro, then the three numbers side by side, each stat readable at once. 22 Dec
- * review: no photos inside the digits, the numbers in plain Deep Sea and about a quarter smaller. They play once as they come into view
+ * review: no photos inside the digits, the numbers in plain Deep Sea and about half their old size. They play once as they come into view
  * (18 Nov): every digit rolls slowly up the last few places and settles on its figure, the three numbers a beat apart;
  * nothing is tied to the scroll. The text blurs in as everywhere. Phones: the stats one under another, numbers smaller.
  */
@@ -56,8 +56,9 @@ const ROLL = 4;   // how many places each digit rolls before it settles (18 Nov:
 const at = (i: number) => ({ yPercent: (-i * 100) / (10 * REPS) });
 
 /**
- * A two-digit Möbius numeral, plain Deep Sea digits: 120 / 96 on phones, then 136 / 108, 180 / 144, 220 / 176 and
- * 240 / 192 (the digits filled 331 px of the column at 1440 while they held the photos).
+ * A two-digit Möbius numeral, plain Deep Sea digits: 120 / 96 on phones, 136 / 108 from 768, 144 / 116 from 1280 and
+ * 160 / 128 from 1440 (22 Dec: smaller on desktop, was 180 at 1024 and 220 from 1280). The last step is in rem: a px
+ * breakpoint is sorted before Tailwind's own rem ones, so xl would win over it.
  * Each digit is a column of 0–9 three times over; it rests on the middle turn (the figure, also the server render).
  * As soon as the numeral comes into view each digit rolls up the last four places to its figure (1.8 s, power2.out:
  * moving at once, slowing softly into place; 18 Nov, between the first fast spin and a too-slow 3 s version), the right
@@ -78,7 +79,7 @@ function Numeral({ n, delay = 0 }: { n: string; delay?: number }) {
   }, [n, delay]);
   return (
     // the small negative margin takes up the first digit's own side bearing, so the number starts on the words' edge
-    <div ref={box} data-no-blur className="-ml-[0.03em] font-bold tabular-nums tracking-[-0.03em] text-deepsea-500 text-[120px] leading-[96px] md:text-[136px] md:leading-[108px] lg:text-[180px] lg:leading-[144px] xl:text-[220px] xl:leading-[176px] min-[1440px]:text-[240px] min-[1440px]:leading-[192px]">
+    <div ref={box} data-no-blur className="-ml-[0.03em] font-bold tabular-nums tracking-[-0.03em] text-deepsea-500 text-[120px] leading-[96px] md:text-[136px] md:leading-[108px] xl:text-[144px] xl:leading-[116px] min-[90rem]:text-[160px] min-[90rem]:leading-[128px]">
       <span aria-hidden className="flex h-[1lh]">
         {digits.map((d, k) => (
           // a window one line tall; clipped top and bottom only, so a wide digit may run into its neighbour's column

@@ -9,7 +9,7 @@
    articles, the FAQ) stay (owner's call).
 4. **Home, Media Center:** three equal cards, as on the Media Center page (`StoryCard` has one size now); on phones a
    swipe row, each card 72 % of the screen.
-5. **Home, Built by Qatari Diar:** no photos in the digits; plain Deep Sea, 331 → 240 px at 1440. The roll stays.
+5. **Home, Built by Qatari Diar:** no photos in the digits; plain Deep Sea, 331 → 160 px at 1440 (144 at 1280, 136 at 1024). The roll stays.
 6. **Footer:** the Qatari Diar mark on the left, white with black letters, over the copyright; the credit on the right.
    `qatari-diar-mono.svg` is the brand vector (`qatari-diar-white.svg`) recoloured: **swap in the official mono file if
    Qatari Diar supplies one.**
