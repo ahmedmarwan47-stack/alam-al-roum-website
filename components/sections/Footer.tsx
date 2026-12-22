@@ -73,14 +73,15 @@ export default function Footer() {
             </Group>
           </div>
         </div>
-        {/* phones: the Qatari Diar mark and copyright first, the credit under them, all on the left */}
-        <div className={`flex items-end justify-between pb-2 max-md:flex-col-reverse max-md:items-start max-md:gap-4 pt-[50px]`}>
-          <span className="t-body b-12 text-limestone-50/70">{F.credit}</span>
-          <div className="flex flex-col items-end gap-4 max-md:items-start">
+        {/* 22 Dec review: the Qatari Diar mark in white and black, on the left over the copyright; the credit takes the
+            right (phones: under them, all on the left) */}
+        <div className="flex items-end justify-between pb-2 pt-[50px] max-md:flex-col max-md:items-start max-md:gap-4">
+          <div className="flex flex-col items-start gap-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/qatari-diar-white.svg" alt="Qatari Diar" width={63} height={64} />
+            <img src="/images/qatari-diar-mono.svg" alt="Qatari Diar" width={63} height={64} />
             <span className="t-body b-12 text-limestone-50/70 max-md:text-pretty">{F.copyright}</span>
           </div>
+          <span className="t-body b-12 text-limestone-50/70">{F.credit}</span>
         </div>
         <div className="h-px bg-limestone-50/20" />
         {/* the wordmark at about half the row (was full width), the coin pair on the right at its height */}

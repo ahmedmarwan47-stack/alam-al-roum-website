@@ -2,6 +2,7 @@
 import type { FormEvent, ReactNode } from "react";
 import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
+import PhoneField from "@/components/ui/PhoneField";
 import { sayHello } from "@/lib/contact";
 
 const UNIT_TYPES = ["Standalone Villa", "Townhouse", "Apartment"];
@@ -31,7 +32,7 @@ export default function RegisterForm({ about }: { about: string }) {
       <div className="flex flex-col gap-5 lg:gap-[clamp(12px,2.85svh,28px)]">
         <label className={line}><span className={label}>Your name</span><input name="name" required autoComplete="name" placeholder="Your full name" className={input} /></label>
         <label className={line}><span className={label}>Email</span><input name="email" type="email" required autoComplete="email" placeholder="name@email.com" className={input} /></label>
-        <label className={line}><span className={label}>Phone</span><input name="phone" type="tel" autoComplete="tel" defaultValue="+20" className={input} /></label>
+        <PhoneField label="Phone" className={line} labelClass={label} inputClass={input} />
         <label className={line}><span className={label}>Unit type</span>
           <span className="relative flex items-center">
             <select name="unit" className={`${input} cursor-pointer appearance-none pr-8`}>
@@ -66,10 +67,11 @@ export function LeadForm({ about, children, stacked = false }: { about: string; 
   return (
     <form onSubmit={sender(about)} className="flex w-full flex-col gap-5 rounded-lg bg-white p-5 shadow-[0_8px_32px_rgb(1_15_26/.08)] lg:w-[min(520px,44vw)] lg:border lg:border-white/50 lg:bg-[rgb(251_250_248/.74)] lg:backdrop-blur-[10px] lg:shadow-[0_16px_48px_-16px_rgb(1_15_26/.25)]">
       {children}
-      <div className={`grid gap-5 ${stacked ? "" : "sm:grid-cols-2 sm:gap-x-6"}`}>
+      <div className={`grid gap-5 ${stacked ? "" : "sm:grid-cols-2 sm:gap-x-6 lg:max-xl:grid-cols-[5fr_4fr]"}`}>
+        {/* on a small laptop the card is at its narrowest: the phone column takes a little more, so a whole number fits */}
         <label className={row}><span className={lab}>Your name</span><input name="name" required autoComplete="name" placeholder="Your full name" className={field} /></label>
         <label className={row}><span className={lab}>Email</span><input name="email" type="email" required autoComplete="email" placeholder="name@email.com" className={field} /></label>
-        <label className={row}><span className={lab}>Phone</span><input name="phone" type="tel" autoComplete="tel" defaultValue="+20" className={field} /></label>
+        <PhoneField label="Phone" className={row} labelClass={lab} inputClass={field} />
         <label className={row}><span className={lab}>Unit type</span>
           <span className="relative flex items-center">
             <select name="unit" className={`${field} cursor-pointer appearance-none pr-7`}>

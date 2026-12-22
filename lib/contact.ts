@@ -10,7 +10,7 @@ export const sayHello = {
   ] as [string, string, string, string?][][],
   form: {
     title: "Send us a message",
-    fields: { name: ["Your name", "Your full name"], email: ["Email", "name@email.com"], phone: ["Phone", "+20"], interest: ["Interest"], message: ["Message", "Homes, visits, investment…"] },
+    fields: { name: ["Your name", "Your full name"], email: ["Email", "name@email.com"], phone: ["Phone"], interest: ["Interest"], message: ["Message", "Homes, visits, investment…"] },
     interests: ["Register interest", "Book a site visit", "Investment", "Careers", "Media"],
     send: "Send Message",
   },

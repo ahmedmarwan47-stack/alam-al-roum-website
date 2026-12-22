@@ -1,5 +1,34 @@
 # Status — 9 Nov 2026
 
+## Review edits, 22 Dec 2026 (branch review-22dec, from main 7a76a56)
+1. **About:** the masterplan and the timeline ("Qatari Diar since 2005") are hidden: taken out of `app/about/page.tsx`,
+   both components kept. Home keeps its masterplan.
+2. **Navbar:** Register Interest first, the Qatari Diar mark after it at the right edge (from md; phones have no mark in the bar).
+3. **Hotels** removed from Ways to live (Home), the Experiences list, the menu and as a page (`/experiences/hotels` is a 404
+   now). The Resort map's two hotel pins are gone too. Hotels as places in the copy (Hospitality, Resort district,
+   articles, the FAQ) stay (owner's call).
+4. **Home, Media Center:** three equal cards, as on the Media Center page (`StoryCard` has one size now); on phones a
+   swipe row, each card 72 % of the screen.
+5. **Home, Built by Qatari Diar:** no photos in the digits; plain Deep Sea, 331 → 240 px at 1440. The roll stays.
+6. **Footer:** the Qatari Diar mark on the left, white with black letters, over the copyright; the credit on the right.
+   `qatari-diar-mono.svg` is the brand vector (`qatari-diar-white.svg`) recoloured: **swap in the official mono file if
+   Qatari Diar supplies one.**
+7. **Phone fields** (Contact, the lead form on every page, community form): `components/ui/PhoneField.tsx`, a searchable
+   country list with flags. Data from `scripts/build-countries.mjs` (Google's phone metadata; flags from
+   country-flag-icons, MIT). Default Egypt.
+8. **About, Who we are:** the two small photos are gone, the copy is centred on the photo's height, the photo 810 → 560 px.
+9. **About, Qatari Diar in numbers:** the figures count up from 0 as the section arrives.
+10. **Destination, new order (Mark #91):** About Alam Al Roum (item 11), masterplan (the USP board, from About), project USPs
+   (`usps` in lib/destination.ts, Landmarks layout), transportation (In town, To town), environment. The Story
+   is off the page (component kept); Home's "Landmarks and leisure" list is no longer repeated here.
+11. **Destination, coin and history merged (the owner's sequence):** `components/destination/RomansScene.tsx`, one pinned,
+   scrubbed scene: Since the Romans, the coastline draws while the coin turns, the coin is edge-on just as the line reaches Today and opens
+   as a window onto the film, ending on "A landmark restored". About 8 screens on desktop (the two sections took 10),
+   5.5 on phones. Off the page: "Behind the name" with its line on what the name means, the sailboat photo. The old
+   sections' files are kept, unused, until this is approved: CoinReveal, a-coin-stage, HistoryTrack, CoastHistory,
+   FramedPhoto. The menu bar now re-reads its background for 1.5 s after a scroll, while scrubbed scenes settle.
+- Before / after shots: `local-assets/review-22dec/`.
+
 ## Review fixes — 10 Nov 2026 (Malak's prototype comments)
 - **Needs the client:** unit renders for every community's Unit types cards. Until then the cards show six DRAFT
   AI images generated in Figma (`public/images/units/`: villa-pool, villa-interior, townhouse-row, townhouse-front,

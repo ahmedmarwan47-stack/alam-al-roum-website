@@ -11,7 +11,7 @@ import { MQ, matches } from "@/lib/breakpoints";
 /* eslint-disable @next/next/no-img-element */
 
 /**
- * Since the Romans (Figma 11134:16014), the first panel of the history track. As the section scrolls up into view
+ * Since the Romans (Figma 11134:16014), the first part of the merged scene (RomansScene.tsx). As the section scrolls up into view
  * the mosaic behind the title rises into place — opening from the bottom while it eases back from a 1.25 zoom —
  * and "Since the Romans" blurs in as one block. The bougainvillea grows in from its corner, then keeps a slow breeze
  * sway and turns a little further as the track carries it away.
@@ -48,7 +48,7 @@ export default function RomansIntro() {
   // below lg the title stands above the mosaic (no overlap at phone size), both centred (15 Nov), and the flower sits on
   // the mosaic's lower corner, still reaching the screen's left edge (the mosaic's 8 % inset is 9.52 % of its width)
   return (
-    <div ref={root} className="relative flex flex-col gap-8 lg:h-[min(844px,calc(100svh-160px))] lg:w-[1392px] lg:flex-row lg:items-end lg:gap-[30px]">
+    <div ref={root} className="relative flex flex-col gap-8 lg:h-[min(844px,calc(100svh-160px))] lg:w-[1392px] lg:motion-reduce:w-full lg:flex-row lg:items-end lg:gap-[30px]">
       {/* Figma columns: 1041 for the title over the mosaic (the mosaic at 419–1041), 30 gap, 321 for the statement */}
       <div className="relative flex flex-col gap-6 lg:block lg:h-full lg:w-[1041px] lg:flex-none">
         {/* 15 Nov: all three lines right-aligned on one edge (Romans was centred), and the block sits at the top of its column
@@ -69,7 +69,7 @@ export default function RomansIntro() {
         </div>
       </div>
       {/* the statement is desktop only (9 Nov): on a phone the panel goes straight from the mosaic to the coastline */}
-      <div className="flex max-w-[360px] flex-col gap-3 t-body max-lg:hidden lg:w-[321px] lg:flex-none">
+      <div className="flex max-w-[360px] flex-col gap-3 t-body max-lg:hidden lg:w-[321px] lg:flex-none lg:motion-reduce:min-w-0 lg:motion-reduce:flex-1 lg:max-xl:motion-reduce:hidden">
         <RevealText text={R.side.title} className="d-36 leading-none" />
         <RevealText text={R.side.body} className="b-20" delay={0.08} />
       </div>

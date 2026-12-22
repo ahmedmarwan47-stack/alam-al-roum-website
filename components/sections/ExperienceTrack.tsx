@@ -40,7 +40,7 @@ function Card({ x, delay, num, grid = false, wide = false, className = "" }: { x
  * Detail pages (Figma 11128:14102): the same cards on one horizontal track, 440 px wide, with a progress bar
  * (the visible share of the track, moving with it) and round prev / next controls that step one card at a time.
  * `grid` (the Experiences page): a grid at every size (9 Nov), two columns at every size since the Lagoon made ten
- * (12 Nov: even rows, no card left alone; with an odd count, eleven since Hospitality on 18 Nov, the last card spans
+ * (12 Nov: even rows, no card left alone; with an odd count the last card spans
  * both columns, wide), the photos landscape (4:3) from lg so a row stays under a screen; no
  * controls; the detail pages keep the swipe track.
  */
@@ -67,7 +67,7 @@ function Slider({ grid = false, exclude }: { grid?: boolean; exclude?: string })
         className={grid ? "grid grid-cols-2 gap-x-3 gap-y-8 md:gap-x-6 md:gap-y-10 lg:gap-x-6 lg:gap-y-12"
           : "-mx-[var(--gutter)] flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-px-[var(--gutter)] px-[var(--gutter)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"}>
         {list.map((x, k) => grid
-          // an odd count (eleven since Hospitality, 18 Nov): the last card spans both columns, wide, so none is left alone
+          // an odd count: the last card spans both columns, wide, so none is left alone
           ? <Card key={x.slug} x={x} grid wide={list.length % 2 === 1 && k === list.length - 1} delay={(k % 2) * 0.08}
               className={`min-w-0 ${list.length % 2 === 1 && k === list.length - 1 ? "col-span-2" : ""}`} />
           : <div key={x.slug} className="w-[min(440px,78vw)] flex-none snap-start"><Card x={x} delay={Math.min(k, 3) * 0.08} num={k + 1} /></div>)}

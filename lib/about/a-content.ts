@@ -24,15 +24,11 @@ export const developerNumbers = {
   ],
 };
 
-/** Who we are (Figma 11705:10599, was "A city, not a resort"): the copy, two small photos and one tall one. */
+/** Who we are (Figma 11705:10599, was "A city, not a resort"): the copy and one photo (22 Dec: the two small ones are gone). */
 export const bloom = {
   title: "Who we are",
   body: "Qatari Diar was established in 2005 by the Qatar Investment Authority to support Qatar's growing economy and to coordinate the country's real estate development priorities. Today it develops and manages projects in 15 countries, led by Lusail, the flagship city launched in December 2005.",
   tall: { src: "/images/about/a-promenade.webp", alt: "The palm-lined promenade along the sea at sunset" },
-  small: [
-    { src: "/images/about/a-boulevard.webp", alt: "The central boulevard running from the lagoon to the sea" },
-    { src: "/images/about/a-tower-palms.webp", alt: "The lighthouse towers framed by palms at the end of the promenade" },
-  ],
 };
 
 /** Mission & values (Figma 11738:16356): mission and vision from qataridiar.com/about-us; the value lines are drafts. */

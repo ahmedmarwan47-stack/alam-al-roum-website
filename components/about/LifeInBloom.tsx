@@ -5,22 +5,19 @@ import { blurIn, BLOCK_FROM, whenSectionEnters } from "@/components/reveal/lette
 import { bloom as B } from "@/lib/about/a-content";
 import { srcSet } from "@/lib/img";
 
-/** 19 Nov (Figma 11705:10599): the tall photo is the palm promenade; the two smaller ones the central boulevard and
- *  the lighthouse towers through the palms. */
-const TALL = B.tall, SMALL = B.small;
+/** The photo is the palm promenade (19 Nov, Figma 11705:10599). */
+const TALL = B.tall;
 
 /**
  * Who we are (19 Nov, Figma 11705:10599; was "A city, not a resort", UI / Section / Botanical Frame). 15 Nov: an editorial split after the client's
- * reference — on the left the headline, the quote (no button, 15 Nov) and two smaller photos side by side; on the right one tall
- * photo, the full height of the section. From lg the copy sits at the top and the two photos at the foot, flush with
- * the tall photo's edges (15 Nov). Phones stack it all: copy, the two photos, then the tall one.
+ * reference. 22 Dec review: the two small photos under the copy are gone, the copy sits in the middle of the photo's
+ * height and the section is lower (the photo 560 at 1440 × 900, was 810). Phones stack the copy, then the photo.
  * Motion (15 Nov, "it doesn't have animation at all"):
  *  - a light parallax on the tall photo only (15 Nov, motion list): it drifts down inside its fixed frame as the
  *    section crosses the screen (drawn 116 % tall, ±6 % of that, so ±7 % of the frame against 8 %: no edge shows);
- *  - the two small photos hold still;
- *  - as the section arrives the heading and the quote blur in one after another, then the photos (the tall
- *    one, then the two small ones) in the same way: the site's one entrance, no wipe.
- * The photos stay out of the site-wide photo sweep (data-no-blur); with reduced motion everything simply shows.
+ *  - as the section arrives the heading and the quote blur in one after another, then the photo in the same way:
+ *    the site's one entrance, no wipe.
+ * The photo stays out of the site-wide photo sweep (data-no-blur); with reduced motion everything simply shows.
  */
 export default function LifeInBloom() {
   const root = useRef<HTMLElement>(null);
@@ -41,21 +38,11 @@ export default function LifeInBloom() {
   return (
     <section ref={root} className="bg-limestone-50 py-12 text-deepsea-500 container-x lg:py-20">
       <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
-        <div className="flex flex-col gap-10 lg:justify-between lg:gap-12">
-          <div className="flex flex-col items-start gap-6">
-            <h2 data-in data-reveal className="t-heading hd-56 max-w-[560px] text-balance">{B.title}</h2>
-            <p data-in data-reveal className="t-body b-18 max-w-[520px] text-limestone-800">{B.body}</p>
-          </div>
-          <div className="grid grid-cols-2 gap-3 lg:gap-4">
-            {SMALL.map((p) => (
-              <div key={p.src} data-ph className="relative aspect-[4/3] overflow-hidden">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img data-no-blur src={p.src} srcSet={srcSet(p.src)} alt={p.alt} loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover" />
-              </div>))}
-          </div>
+        <div className="flex flex-col items-start justify-center gap-6">
+          <h2 data-in data-reveal className="t-heading hd-56 max-w-[560px] text-balance">{B.title}</h2>
+          <p data-in data-reveal className="t-body b-18 max-w-[520px] text-limestone-800">{B.body}</p>
         </div>
-        <div data-ph className="relative aspect-[4/5] overflow-hidden lg:aspect-auto lg:min-h-[min(820px,90svh)]">
+        <div data-ph className="relative aspect-square overflow-hidden md:aspect-[3/2] lg:aspect-auto lg:h-[560px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img data-tall data-no-blur src={TALL.src} srcSet={srcSet(TALL.src)} alt={TALL.alt}
             className="absolute inset-x-0 top-[-8%] h-[116%] w-full object-cover will-change-transform" />

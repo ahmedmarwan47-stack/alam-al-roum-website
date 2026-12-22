@@ -78,7 +78,6 @@ export const waysToLive = {
     ["Golf", "An 18-hole championship course by the sea, green all year.", "ui-g-terraces"],
     ["Sports", "Courts, cycling routes and the open sea for an active life.", "ui-lagoon-clear"],
     ["Retail & Dining", "Walkable town centres, commercial boulevard and waterfront tables.", "ui-g-table"],
-    ["Hotels", "International brands and boutique hospitality across the coast.", "ui-g-interior"],
     ["Wellness", "Wellness and longevity by the sea: spa, coastal trails and yoga.", "ui-g-pool"],
     ["Education", "Schools and a dedicated learning hub for families who stay.", "ui-expcenter-lobby"],
     ["Culture", "Arts, performance and community events all year round.", "ui-g-music"],
