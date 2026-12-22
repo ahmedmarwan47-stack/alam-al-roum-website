@@ -1,3 +1,5 @@
+import type { LandmarksData } from "@/components/sections/Landmarks";
+
 /** Destination copy, taken from the Figma UI Design page (Destination • Desktop, 10921:7791). */
 const d = (f: string) => `/images/destination/${f}`;
 const ph = (f: string) => `/images/photo/${f}.webp`;
@@ -30,6 +32,30 @@ export const waterStrategy = {
   ],
   cta: "Explore sustainability", href: "/sustainability",
   video: "/video/destination-shore-loop.mp4", poster: d("shore.webp"),
+};
+
+/** The masterplan's own title here: its usual one, "A city shaped by water", heads this page's Environment section. */
+export const destMasterplan = {
+  title: "The whole city on one plan",
+  body: "The masterplan extends from the Mediterranean inward: twelve highlights and seven gates along 7.2 km of coast.",
+};
+
+/**
+ * Project USPs (22 Dec review, Mark #91), in the Landmarks layout. The figures are the client's USP board's, as on the
+ * masterplan above them (lib/masterplan.ts, cityPlaces); the Experience Center line is from The Story, which left the page.
+ */
+export const usps: LandmarksData = {
+  title: "What sets the city apart",
+  body: "Six reasons to come, and to stay, on one stretch of the Mediterranean.",
+  rows: [
+    // figures stay in the lines: a heading's words are capitalised, which would print "7.2 Km"
+    ["Mediterranean beach", "7.2 km of open sand along the whole coast, with a promenade.", ph("ui-g-beach")],
+    ["Open-sea lagoon", "22 km of lagoon open to the sea, with swimmable lagoons near home.", ph("ui-lagoon-clear")],
+    ["International & local marinas", "370 berths, a local harbour and 120 dry-stack berths.", "/images/marina/ev-regatta.webp"],
+    ["18-hole championship golf", "A course by the sea, green all year.", "/images/experiences/golf.webp"],
+    ["Town centres and venues", "Walkable centres, an events center and an international expo center.", "/images/communities/town-centre.webp"],
+    ["The Experience Center", "The first part of the city to stand: limestone, shade and the sea.", ph("ui-expcenter-court")],
+  ].map(([title, body, photo]) => ({ title, body, large: photo, inset: photo })),
 };
 
 export const history = {

@@ -42,16 +42,24 @@ export default function Navbar() {
       return false;
     };
     const dark = () => [0.1, 0.5, 0.9].every((f) => darkAt(window.innerWidth * f));
+    const pastHero = () => { const hero = heroOf(el); return !hero || hero.getBoundingClientRect().bottom <= BAR_H; };
+    const tone = () => { el.dataset.over = dark() ? "media" : pastHero() ? "page" : "hero"; };
+    // scrubbed scenes run on for about a second after the scroll stops, so what is under the bar can still change
+    // (Destination: the film closing back into the coin); the tone is read again until they have settled
+    let until = 0, settle: ReturnType<typeof setInterval> | undefined;
+    const watch = () => {
+      until = performance.now() + 1500;
+      settle ??= setInterval(() => { tone(); if (performance.now() > until) { clearInterval(settle); settle = undefined; } }, 150);
+    };
     const on = () => {
-      const y = window.scrollY, hero = heroOf(el);
-      const past = !hero || hero.getBoundingClientRect().bottom <= BAR_H;
-      el.dataset.over = dark() ? "media" : past ? "page" : "hero";
+      const y = window.scrollY, past = pastHero();
+      tone(); watch();
       el.style.transform = past && y > last && y > 120 ? "translateY(-100%)" : "translateY(0)";
       last = y;
     };
     on();
     window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
+    return () => { window.removeEventListener("scroll", on); clearInterval(settle); };
   }, []);
   return (
     <>
@@ -66,20 +74,21 @@ export default function Navbar() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <Link href="/" className="absolute left-1/2 -translate-x-1/2 max-lg:py-[14px]"><img src="/images/logotype.svg" alt="Alam Al Roum" width={255} height={22} className="h-auto w-[150px] transition-[filter] duration-500 group-data-[over=media]/bar:brightness-0 group-data-[over=media]/bar:invert group-data-[over=media]/bar:drop-shadow-[0_1px_6px_rgb(1_15_26/.45)] md:w-[200px] lg:w-[255px]" /></Link>
         {/* the full register button from tablet up; below that, its arrow chip alone, so menu / logo / register stay balanced */}
-        {/* 12 Nov review: the Qatari Diar mark sits in the bar, before the button (it left the Home hero): the brand's own
+        {/* 12 Nov review: the Qatari Diar mark sits in the bar (it left the Home hero); 22 Dec review: after the button, at the
+            bar's right edge.
             17 Nov: the light version (limestone square, navy letters, from the brand file's vector) over photos and dark bands, and the
             navy one (navy square, copper letters, qataridiar.com's own logo.svg) over light, crossfading with the wordmark. From tablet up only: on
             phones the bar keeps menu / wordmark / arrow, and the mark is in the footer */}
         <div className="flex items-center md:gap-6">
+          <div className="hidden md:block"><Button label={nav.cta} href="/contact" size={48} variant="primary" compact /></div>
+          <Link href="/contact" aria-label={nav.cta} className="grid size-10 place-items-center rounded-lg bg-deepsea-500 text-limestone-500 md:hidden">
+            <Icon name="arrow-up-right" size={20} /></Link>
           <span className="relative hidden size-11 md:block">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/qatari-diar-navy.svg" alt="Qatari Diar" width={44} height={44} className="absolute inset-0 size-11 transition-opacity duration-500 group-data-[over=media]/bar:opacity-0" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/qatari-diar-white.svg" alt="" aria-hidden width={43} height={44} className="absolute inset-0 m-auto h-11 w-auto opacity-0 transition-opacity duration-500 group-data-[over=media]/bar:opacity-100" />
           </span>
-          <div className="hidden md:block"><Button label={nav.cta} href="/contact" size={48} variant="primary" compact /></div>
-          <Link href="/contact" aria-label={nav.cta} className="grid size-10 place-items-center rounded-lg bg-deepsea-500 text-limestone-500 md:hidden">
-            <Icon name="arrow-up-right" size={20} /></Link>
         </div>
       </header>
       <SiteMenu open={open} onClose={close} />

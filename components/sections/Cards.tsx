@@ -23,22 +23,22 @@ const zoom = "transition-transform duration-[1.2s] [transition-timing-function:v
 
 /**
  * Story card (Figma Home "Latest News", the Media Center listing): the photo, a Deep Sea bar with `tag | meta`
- * (Label/14, Limestone), then the title (Text/20, Text/28 for Home's lead story). Used on Home, the Media Center
- * and an article's Keep Reading row. `ratio` is the photo's Tailwind aspect class.
+ * (Label/14, Limestone), then the title (Text/20). One size everywhere (22 Dec): Home, the Media Center and an
+ * article's Keep Reading row.
  *
- * Phones (below md), small cards only (the lead story keeps its size): title 14 / 20, bar label 12 / 16 (the bar 32 tall),
+ * Phones (below md): title 14 / 20, bar label 12 / 16 (the bar 32 tall),
  * 12 px from the bar to the title, as the event cards.
  *
  * Both cards are three-row subgrids (photo, meta, title): side by side in a grid they share their rows, so photos,
  * meta bars and titles line up across a row even when one title wraps to more lines, as in Figma.
  */
-export function StoryCard({ tag, meta, title, photo, href, big = false, delay = 0, ratio = "aspect-[405/270]" }:
-  { tag: string; meta: string; title: string; photo: string; href: string; big?: boolean; delay?: number; ratio?: string }) {
+export function StoryCard({ tag, meta, title, photo, href, delay = 0 }:
+  { tag: string; meta: string; title: string; photo: string; href: string; delay?: number }) {
   return (
     <Link href={href} className="group row-span-3 grid grid-rows-subgrid gap-y-0">
-      <RevealImage src={photo} delay={delay} className={`${ratio} w-full`} imgClassName={zoom} />
-      <span className={`flex items-center gap-2 bg-deepsea-500 px-3 py-2 t-label l-14 text-limestone-50 ${big ? "" : "max-md:text-[12px]! max-md:leading-4!"}`}><span>{tag}</span><i className="h-3 w-px bg-limestone-50/40" /><span>{meta}</span></span>
-      <RevealText text={title} className={`self-start pt-4 t-text ${big ? "x-28" : `x-20 max-md:pt-3 ${EVENT_TITLE_SM}`}`} delay={delay + 0.1} />
+      <RevealImage src={photo} delay={delay} className="aspect-[405/270] w-full" imgClassName={zoom} />
+      <span className="flex items-center gap-2 bg-deepsea-500 px-3 py-2 t-label l-14 text-limestone-50 max-md:text-[12px]! max-md:leading-4!"><span>{tag}</span><i className="h-3 w-px bg-limestone-50/40" /><span>{meta}</span></span>
+      <RevealText text={title} className={`self-start pt-4 t-text x-20 max-md:pt-3 ${EVENT_TITLE_SM}`} delay={delay + 0.1} />
     </Link>
   );
 }

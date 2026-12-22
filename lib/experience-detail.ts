@@ -1,13 +1,12 @@
 /**
- * Experience detail pages. The Marina and Hotels pages follow their Figma frames
- * ("Experience Detail (template · Marina)" 10921:10415 and "Experience · Hotels (list + drawer)" 10921:10489);
+ * Experience detail pages. The Marina page follows its Figma frame ("Experience Detail (template · Marina)"
+ * 10921:10415); the Hotels page (Figma 10921:10489) was removed in the 22 Dec review;
  * the other nine experiences (Lagoon added 12 Nov, Hospitality 18 Nov) use the same template filled from their own card copy.
  */
 import type { SingleHeroData } from "@/components/sections/SingleHero";
 import type { OverviewData } from "@/components/sections/Overview";
 import type { LandmarksData } from "@/components/sections/Landmarks";
 import type { EventsHereData } from "@/components/sections/EventsHere";
-import type { HotelsData } from "@/components/sections/HotelsList";
 import type { GalleryData } from "@/components/sections/Gallery";
 import { pageGallery } from "@/lib/content";
 import { experiences } from "@/lib/experiences";
@@ -23,11 +22,10 @@ const EYEBROW = "Experiences & Lifestyle";
 /**
  * Every experience page has the same sections, in the same order (app/experiences/[slug]/page.tsx): hero, overview,
  * what's here (Landmarks), the community, life in the community, gallery, events, the other experiences, CTA.
- * Hotels adds its hotel directory (list + drawer, Figma 10921:10489) after what's here.
  */
 export type ExperienceDetail = {
   slug: string; hero: SingleHeroData; overview: OverviewData;
-  highlights: LandmarksData; hotels?: HotelsData; gallery: GalleryData; events: EventsHereData;
+  highlights: LandmarksData; gallery: GalleryData; events: EventsHereData;
 };
 
 const marina: ExperienceDetail = {
@@ -56,54 +54,6 @@ const marina: ExperienceDetail = {
   ] },
 };
 
-const hotelsBase: Omit<ExperienceDetail, "highlights"> = {
-  slug: "hotels",
-  hero: { eyebrow: EYEBROW, name: "Hotels", line: "Stay close to the open Mediterranean, from beachfront resorts to serviced suites in the town centre, in every season.", photo: h("hero"), alt: "A hotel terrace by the sea",
-    facts: [["3,500+", "Hotel rooms planned"], ["5", "Hotels across the city"], ["4", "Ways to stay"]] },
-  overview: { tag: "Overview", title: "A place to stay, every season",
-    body: "From beachfront resorts to serviced suites in the town centre, every district has its own way to stay.",
-    photo: "/images/experiences/hotels-pool.webp", alt: "A hotel pool by the sea",
-    points: [["Beachfront resorts", "Resorts on the open shore, with the sand at the door, pools facing the sea and restaurants that stay open late through the summer evenings."], ["Lagoon boutiques", "Smaller hotels on calm water, each with its own character, quiet decks and rooms that open straight onto the lagoon."],
-      ["Town centre suites", "Serviced suites above the boulevard, open all year, with the shops, cafés and the marina all within a short walk."]] },
-  // 15 Nov: `map` gives the hotels a Grid / Map switch; each hotel's `at` is its place on the masterplan render (plan
-  // units: its district's community pin, or the lighthouse at the head of the marina, lib/masterplan)
-  hotels: { tag: "Hotels", title: "International brands and boutique hospitality", map: true,
-    body: "Each hotel has its own address on the coast, from the open beachfront to the lagoon and the head of the marina.",
-    // drawer copy: The Beachfront Resort is the Figma drawer (11128:14825); the others follow it from their card line
-    items: [
-      { name: "The Beachfront Resort", type: "5-star resort · Beachfront", photo: h("beachfront-resort"), at: { x: 1081, y: 293 }, card: { w: 492, h: 615 },
-        body: "A resort on the open shore with direct beach access, pools and a spa, steps from the promenade.",
-        specs: [["sparkles", "Category", "5-star resort"], ["bed", "Rooms", "220 rooms & suites"], ["pin-location-01", "Location", "Beachfront district"], ["pool", "Facilities", "Spa · Pools · Beach club"]] },
-      { name: "Marina Hotel", type: "Lifestyle hotel · Marina district", photo: h("marina-hotel"), at: { x: 962, y: 330 }, card: { w: 380, h: 475 },
-        body: "A lifestyle hotel on the marina promenade, with dining over the berths and the boulevard at the door.",
-        specs: [["sparkles", "Category", "Lifestyle hotel"], ["pin-location-01", "Location", "Marina district"]] },
-      { name: "Lagoon Retreat", type: "Boutique hotel · Lagoon communities", photo: h("lagoon-retreat"), at: { x: 643, y: 316 }, card: { w: 496, h: 744 },
-        body: "A boutique hotel on the swimmable lagoons, with water taxis to the marina.",
-        specs: [["sparkles", "Category", "Boutique hotel"], ["pin-location-01", "Location", "Lagoon communities"]] },
-      { name: "Golf & Spa Hotel", type: "Resort & spa · Golf community", photo: h("golf-spa"), at: { x: 1250, y: 165 }, card: { w: 496, h: 620 },
-        body: "A resort and spa framed by the championship course, green all year.",
-        specs: [["sparkles", "Category", "Resort & spa"], ["pin-location-01", "Location", "Golf community"]] },
-      { name: "Town Centre Suites", type: "Serviced residences · Town centre", photo: h("town-centre-suites"), at: { x: 805, y: 262 }, card: { w: 380, h: 475 },
-        body: "Serviced residences above the town centre, a short walk from shops and cafés.",
-        specs: [["sparkles", "Category", "Serviced residences"], ["pin-location-01", "Location", "Town centre"]] },
-      { name: "Lighthouse Hotel", type: "Boutique hotel · Head of the marina", photo: h("lighthouse-hotel"), at: { x: 953, y: 382 }, card: { w: 492, h: 744 },
-        body: "A boutique hotel at the head of the marina, beside the lighthouse.",
-        specs: [["sparkles", "Category", "Boutique hotel"], ["pin-location-01", "Location", "Head of the marina"]] },
-    ] },
-  gallery: pageGallery("Hotel", [ph("ui-g-interior"), ph("ui-v-lounger"), ph("ui-g-pool"), ph("ui-expcenter-lounge"), ph("ui-v-lounge"), ph("ui-g-colonnade")]),
-  events: { tag: "At the hotels", title: ["Events at", "the hotels"], items: [
-    { location: "The Beachfront Resort", date: "Sat 6 Mar 2027", title: "Sunrise yoga on the beach", photo: h("ev-yoga") },
-    { location: "Marina Hotel", date: "Fri 12 Mar 2027", title: "Chef's table by the water", photo: h("ev-chef") },
-    { location: "Lagoon Retreat", date: "Thu 18 Mar 2027", title: "Lagoon jazz evening", photo: h("ev-jazz") },
-    { location: "The Beachfront Resort", date: "Sat 27 Mar 2027", title: "Sandcastle festival", photo: h("ev-sandcastle") },
-  ] },
-};
-// what's here on Hotels: the six hotels as rows (their photos), ahead of the full directory with its drawers
-const hotels: ExperienceDetail = { ...hotelsBase, highlights: {
-  title: "Where to stay", body: hotelsBase.hotels!.body,
-  rows: hotelsBase.hotels!.items.map((x) => ({ title: x.name, body: x.type, large: x.photo, inset: x.photo })) } };
-
-
 /** Each experience's own photos for its gallery carousel (pageGallery adds the shared pool after them). */
 const shots: Record<string, string[]> = {
   beach: [ph("ui-g-beach"), ph("ui-v-turq"), ph("ui-v-lounger"), ph("ui-sea-wide"), ph("ui-g-coast")],
@@ -131,7 +81,7 @@ const heroLine: Record<string, string> = {
 };
 
 /**
- * Quick facts for the hero's fact card (18 Nov review, Omnia #85: every experience, as Marina and Hotels have). From
+ * Quick facts for the hero's fact card (18 Nov review, Omnia #85: every experience, as Marina has). From
  * figures already on the site and the factsheet (7.2 km shore, 1.4M m² beach, 850K m² swimmable lagoons, 22 km lagoon
  * promenade, 980K m² golf course, 370 + 120 berths, 85 % open space, 3,500+ hotel rooms); DRAFT for the client to confirm,
  * the softer ones especially (Retail & Dining, Education, Culture, Hospitality).
@@ -180,4 +130,4 @@ const fromCard = (slug: string): ExperienceDetail => {
 };
 
 export const experienceDetails: ExperienceDetail[] = experiences.map((x) =>
-  x.slug === "marina" ? marina : x.slug === "hotels" ? hotels : fromCard(x.slug));
+  x.slug === "marina" ? marina : fromCard(x.slug));

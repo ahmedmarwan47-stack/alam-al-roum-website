@@ -4,7 +4,7 @@
  * communities) is placed in those units. A view is the box of the master it shows; MasterplanMap places the pins
  * inside it, so a crop can change without touching a pin.
  *
- *   Home, About            the whole master (fullPlan)
+ *   Home, Destination      the whole master (fullPlan)
  *   Communities listing    the built-up city, community pins only (planViews.communities)
  *   /communities/<slug>    that district's own crop (planViews[slug]) with the places inside it (districtPins[slug])
  *
@@ -38,7 +38,7 @@ const TOWN = { title: "Town centre", body: "Shops, cafés and squares on the com
 export const communityPins: PlanPin[] = communities.map((c) => ({ title: c.name, body: c.line, x: c.pin.x, y: c.pin.y, photo: c.pinPhoto, href: `/communities/${c.slug}` }));
 
 /**
- * About: the client's "Project Masterplan USP's" board, numbered as on the board: twelve highlights (some marked in
+ * Destination: the client's "Project Masterplan USP's" board, numbered as on the board: twelve highlights (some marked in
  * more than one place) and the seven gates. Positions are not read by eye: the board's pin centres were projected
  * onto this render through two fitted homographies (board -> SOM top-down plan by 744 SIFT matches, under 3 px;
  * plan -> this aerial by 28 lagoon centroids, median 2.8 px on the 2400 px render), then scaled to plan units.
@@ -91,12 +91,10 @@ export const districtPins: Record<string, PlanPin[]> = {
     { title: "East beach", body: "Sand on the open shore beside the marina.", x: 1120, y: 340, photo: ph("ui-g-beach"), href: "/experiences/beach", side: "left" },
   ],
   resort: [
-    { title: "Resort hotel", body: "A resort on the open shore, with pools and a spa.", x: 500, y: 507, photo: "/images/hotels/beachfront-resort.webp", href: "/experiences/hotels" },
     { title: "Lagoon-island homes", body: "Residences on the island inside the lagoon's loop.", x: 620, y: 440, photo: ph("ui-g-terraces") },
     { title: "Open-sea lagoon", body: "The lagoon winds around the district to the sea.", x: 545, y: 474, photo: ph("ui-v-turq") },
     { title: "Lagoon inlet", body: "Where the lagoon meets the sea, between two breakwaters.", x: 678, y: 535, photo: ph("ui-g-coast") },
     { title: "Beach & promenade", body: "Open sand along the district's southern edge.", x: 749, y: 487, photo: ph("ui-g-beach"), href: "/experiences/beach" },
-    { title: "Boutique hotel", body: "A boutique hotel between the beach and the boulevard.", x: 843, y: 436, photo: "/images/hotels/lighthouse-hotel.webp", href: "/experiences/hotels", side: "left" },
   ],
   golf: [
     { title: "18-hole championship course", body: "A championship course by the sea, green all year.", x: 1306, y: 175, photo: "/images/experiences/golf.webp", href: "/experiences/golf" },

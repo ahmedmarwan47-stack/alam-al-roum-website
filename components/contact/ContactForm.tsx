@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
+import PhoneField from "@/components/ui/PhoneField";
 import { sayHello } from "@/lib/contact";
 
 const F = sayHello.form;
@@ -34,7 +35,7 @@ export default function ContactForm() {
       <div className="grid gap-5">
         <label className={line}><span className={label}>{F.fields.name[0]}</span><input name="name" required autoComplete="name" placeholder={F.fields.name[1]} className={input} /></label>
         <label className={line}><span className={label}>{F.fields.email[0]}</span><input name="email" type="email" required autoComplete="email" placeholder={F.fields.email[1]} className={input} /></label>
-        <label className={line}><span className={label}>{F.fields.phone[0]}</span><input name="phone" type="tel" autoComplete="tel" defaultValue={F.fields.phone[1]} className={input} /></label>
+        <PhoneField label={F.fields.phone[0]} className={line} labelClass={label} inputClass={input} />
         <label className={line}><span className={label}>{F.fields.interest[0]}</span>
           <span className="relative flex items-center">
             <select value={interest} onChange={(e) => setInterest(e.target.value)} className={`${input} cursor-pointer appearance-none pr-8`}>

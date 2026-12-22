@@ -1,7 +1,7 @@
 /**
  * The community around each experience (experience detail pages, client edit 28 Oct: "the pages look empty"):
  *   overview  — a fuller Overview with a photo and three qualities of the place (29 Oct review: no numbers)
- *   here      — what's there, as numbered rows beside a photo (not on Marina and Hotels, which have Landmarks / the hotel list)
+ *   here      — what's there, as numbered rows beside a photo (not on Marina, which has its own Landmarks)
  *   community — the people around it: clubs, membership, the life it brings
  *   week      — life in the community: four parts of everyday life, each with a photo (no days or times)
  * Figures come from the factsheet (golf course 980K sqm, 370 + 120 berths, 1.4M sqm beach, 850K sqm swimmable lagoons,
@@ -191,7 +191,7 @@ export const experienceCommunity: Record<string, ExperienceCommunityData> = {
       ] },
   },
   // 18 Nov review (Omnia #81): Hospitality, after Marina. Draft copy for the client to review: the service around the
-  // hotels (beach clubs, serviced residences, concierge, hosting); the hotels themselves are on the Hotels page
+  // hotels (beach clubs, serviced residences, concierge, hosting); the Hotels page itself was removed on 22 Dec
   hospitality: {
     overview: { title: "Service that runs through the city",
       body: "Hospitality here is not kept behind a hotel's doors. Beach clubs, serviced residences, restaurants and a concierge for every home bring hotel-grade service into daily life, for residents and their guests, in every season.",
@@ -220,20 +220,6 @@ export const experienceCommunity: Record<string, ExperienceCommunityData> = {
         { title: "Home, ready", body: "Homes opened, aired and stocked before their owners arrive, and looked after while they are away.", photo: ph("ui-expcenter-lobby"), alt: "A calm lobby in pale stone" },
         { title: "Dinner at home", body: "Private chefs and in-home dining from the hotels' kitchens, for a quiet evening or a long table of friends.", photo: "/images/hotels/beachfront-resort.webp", alt: "A dining room open to the sea under arches" },
         { title: "Evenings out", body: "Lounges and terraces at the hotels stay open to residents late into the evening, all through the year.", photo: ph("ui-v-pavilion-dusk"), alt: "A pavilion lit at dusk" },
-      ] },
-  },
-  hotels: {
-    community: { tag: "Hospitality", title: "Service that stays all year",
-      body: ["Hotels and residences share the same streets, so hospitality is part of the neighbourhood rather than set apart from it. Hotel restaurants, spas and beach clubs are planned to be open to residents as well as guests.",
-        "With more than 3,500 rooms planned across the city, friends and family always have somewhere to stay close by, in every season."],
-      photos: [x("hotels-pool"), x("hotels-suite")], alt: ["An infinity pool facing the sea", "A guest in a robe by the window"],
-      points: [["Serviced residences", "Hotel service at home"], ["Spa and wellness", "Open to residents and guests"], ["Beach clubs", "Days on the sand with hotel service"], ["Dining", "Restaurants open to the city"]] },
-    week: { tag: "At the hotels", title: WEEK, body: "The hotels' calendar is open to the neighbourhood, from yoga at sunrise to jazz by the lagoon.",
-      items: [
-        { title: "Beach yoga", body: "Yoga on the sand and swims before breakfast are open to residents as well as hotel guests.", photo: ev("wellness-retreat"), alt: "Friends relaxing by the sea" },
-        { title: "Long lunches", body: "Seasonal menus on the hotels' terraces, with the lagoons and the open sea on either side.", photo: ph("ui-g-table"), alt: "A long table under the arches" },
-        { title: "Guest chefs", body: "Guest chefs cook by the water through the year, in the hotels' restaurants and on the marina.", photo: md("m03"), alt: "A candlelit table at night" },
-        { title: "Live music", body: "Live music on the lagoon shore and in the hotel lounges, open to the whole neighbourhood.", photo: ph("ui-g-music"), alt: "Musicians playing in the evening" },
       ] },
   },
   wellness: {

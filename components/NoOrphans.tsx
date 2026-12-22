@@ -74,6 +74,7 @@ export default function NoOrphans() {
         // a late-loading (Suspense) part is left alone until it has hydrated: editing its server HTML before React
         // adopts it makes React throw a hydration mismatch and re-render it on the client
         if (p.closest("[data-hydrate-late]:not([data-hydrated])")) continue;
+        if (p.closest("[data-no-tie]")) continue;   // one-line rows (the phone field's country list): nothing to tie
         blocks.add(blockOf(p));
       }
       blocks.forEach(tie);
