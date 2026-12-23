@@ -54,6 +54,7 @@ body, :is(p, li, dt, dd, blockquote, figcaption, label, h1, h2, h3, h4, h5, h6, 
 .hd-14 { font-size: 14px; line-height: 20px; }
 .t-text { font-family: var(--font-haas); font-weight: 400; }
 .x-80 { font-size: 36px; line-height: 40px; }
+.x-64 { font-size: 32px; line-height: 36px; }
 .x-28 { font-size: 18px; line-height: 28px; }
 .x-20 { font-size: 16px; line-height: 24px; }
 .x-18 { font-size: 16px; line-height: 24px; }
@@ -94,6 +95,7 @@ body, :is(p, li, dt, dd, blockquote, figcaption, label, h1, h2, h3, h4, h5, h6, 
   .hd-24 { font-size: 20px; line-height: 28px; }
   .hd-20 { font-size: 18px; line-height: 24px; }
   .x-80 { font-size: 48px; line-height: 52px; }
+  .x-64 { font-size: 40px; line-height: 44px; }
   .x-28 { font-size: 20px; line-height: 28px; }
   .x-20 { font-size: 18px; line-height: 28px; }
   .l-24 { font-size: 20px; line-height: 28px; }
@@ -111,6 +113,7 @@ body, :is(p, li, dt, dd, blockquote, figcaption, label, h1, h2, h3, h4, h5, h6, 
   .hd-40 { font-size: 32px; line-height: 40px; }
   .hd-32 { font-size: 28px; line-height: 36px; }
   .x-80 { font-size: 60px; line-height: 64px; }
+  .x-64 { font-size: 48px; line-height: 52px; }
   .x-28 { font-size: 24px; line-height: 36px; }
   .x-18 { font-size: 18px; line-height: 28px; }
   .l-18 { font-size: 18px; line-height: 28px; }
@@ -132,6 +135,7 @@ body, :is(p, li, dt, dd, blockquote, figcaption, label, h1, h2, h3, h4, h5, h6, 
   .hd-24 { font-size: 24px; line-height: 32px; }
   .hd-20 { font-size: 20px; line-height: 28px; }
   .x-80 { font-size: 72px; line-height: 80px; }
+  .x-64 { font-size: 56px; line-height: 64px; }
   .x-20 { font-size: 20px; line-height: 28px; }
   .l-24 { font-size: 24px; line-height: 36px; }
   .d-120 { font-size: 104px; }
@@ -147,6 +151,7 @@ body, :is(p, li, dt, dd, blockquote, figcaption, label, h1, h2, h3, h4, h5, h6, 
   .hd-40 { font-size: 40px; line-height: 48px; }
   .hd-32 { font-size: 32px; line-height: 40px; }
   .x-80 { font-size: 80px; line-height: 88px; }
+  .x-64 { font-size: 64px; line-height: 72px; }
   .x-28 { font-size: 28px; line-height: 40px; }
   .d-120 { font-size: 120px; }
   .d-68 { font-size: 68px; }

@@ -18,7 +18,7 @@ const HIDDEN = "inset(100% 0% 0% 0%)", SHOWN = "inset(0% 0% 0% 0%)";
  * screen holds while the three figures pass, one step each: the next photo wipes up over the whole screen and, at the
  * same rate, the next photo, figure and label wipe up over the card, which never moves. The mark, the title and the
  * paragraph stay put over the photos, on a Deep Sea shade. From lg the card stands on the right (360 wide, the photo
- * square, the figure 80 / 88) with the copy at its foot on the left; below lg the copy is at the top and the card a
+ * square, the figure 64 / 72 with its 20 / 28 label right under it, on one left edge) with the copy at its foot on the left; below lg the copy is at the top and the card a
  * low one at the foot of the screen, so the photo shows between them.
  * The stage is sticky (as ScrollStory), so no pin spacer; it is as tall as the large viewport, with its content in the
  * small one, so nothing jumps or uncovers as a phone's address bar comes and goes. Every photo drifts slowly up inside
@@ -29,6 +29,10 @@ export default function QdEgypt() {
   const root = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = root.current; if (!el || reducedMotion()) return;
+    // a lazy photo inside a clipped layer only starts to load as its wipe begins (a blank frame at first): fetch them
+    // all while the scene is still a screen away
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); el.querySelectorAll("img").forEach((i) => { i.loading = "eager"; }); } }, { rootMargin: "100% 0px" });
+    near.observe(el);
     const card = el.querySelector("[data-card]")!;
     gsap.set(card, { ...BLOCK_FROM });
     let shown: gsap.core.Tween | undefined;
@@ -47,7 +51,7 @@ export default function QdEgypt() {
         tl.fromTo(s.querySelector("img"), { yPercent: 6 }, { yPercent: -6, duration: until - from }, from);
       });
     }, el);
-    return () => { stop(); shown?.kill(); ctx.revert(); gsap.set(card, { clearProps: "all" }); };
+    return () => { near.disconnect(); stop(); shown?.kill(); ctx.revert(); gsap.set(card, { clearProps: "all" }); };
   }, []);
   return (
     <section ref={root} aria-labelledby="qd-egypt-title" data-nav="light" data-no-blur className="relative bg-deepsea-900 text-limestone-50 motion-safe:h-[calc(100lvh+var(--extra)*100svh)]"
@@ -79,9 +83,9 @@ export default function QdEgypt() {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img data-no-blur src={f.card} alt="" loading="lazy" className="h-full w-full object-cover" />
                   </div>
-                  <div className="flex min-w-0 flex-1 flex-col justify-between lg:motion-safe:gap-6">
-                    <span className="t-text x-80">{f.value}</span>
-                    <span className="t-body b-16 text-right text-limestone-50/80 max-md:text-[14px] max-md:leading-5">{f.label}</span>
+                  <div className="flex min-w-0 flex-1 flex-col justify-end gap-1">
+                    <span className="t-text x-64">{f.value}</span>
+                    <span className="t-body x-20 text-limestone-50/80">{f.label}</span>
                   </div>
                 </li>))}
             </ul>

@@ -29,7 +29,7 @@
    FramedPhoto. The menu bar now re-reads its background for 1.5 s after a scroll, while scrubbed scenes settle.
 12. **About, Qatari Diar Egypt (Leila and Mark, #59; 23 Dec):** a full-screen scene after springs.estate (the owner's pick):
    the screen holds for about two more screens of scroll while three photos wipe up behind a fixed card, and the card's
-   photo, figure and label wipe with them ($3.1B, 40M+, 4). Title 48 → 32 px. **Photos:** all six show Alam Al Roum
+   photo, figure and label wipe with them ($3.1B, 40M+, 4). Title 48 → 32 px. Card figure and label on one left edge, 64 and 20 px at 1440 (were 80 and 16, label on the right), 32 and 16 on phones. **Photos:** all six show Alam Al Roum
    (`public/images/egypt`, made by `scripts/egypt-photos.py`). The lagoon, masterplan and lighthouse scenes were upscaled to
    3840 px with Real-ESRGAN (the lagoon render held only about 1475 px of real detail): **ask the client for the lagoon
    render at full size.** The lighthouse scene is a widened, generated version of the official render. Ask Qatari Diar for photos of
