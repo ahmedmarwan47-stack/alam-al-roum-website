@@ -48,21 +48,24 @@ export const values = {
   ],
 };
 
-/** Qatari Diar Egypt (Figma 11705:10609; qataridiar.com/egypt): the copper mark, copy, three figures and two photos. */
+/** Qatari Diar Egypt (Figma 11705:10609; qataridiar.com/egypt): the copper mark, copy and three figures, each with
+ *  its full-screen photo and card photo (23 Dec). */
 export const qdEgypt = {
   logo: "/images/about/qatari-diar-copper.png",
   tag: "Qatari Diar Egypt",
   title: "Investing in Egypt since 2006",
-  body: "Qatari Diar has invested USD 3.1 billion in Egypt's real estate since 2006, across a portfolio of more than 40 million sqm. Alam Al Roum brings the company to the Mediterranean.",
+  body: "Qatari Diar has invested USD\u00a03.1\u00a0billion in Egypt's real estate since 2006, across a portfolio of more than 40\u00a0million\u00a0sqm. Alam Al Roum brings the company to the Mediterranean.",
+  // `scene` fills the screen behind the figure, `card` is the small photo on its card. All show Alam Al Roum (23 Dec: no
+  // generated concept photos here): the lagoon villas, the masterplan and the lighthouse; the Experience Center (client
+  // photo), the marina (masterplan) and the lighthouse at dusk (official render). Made by scripts/egypt-photos.py. Swap in
+  // photos of Qatari Diar's four projects in Egypt when the client sends them (the third step above all).
   figures: [
-    { value: "$3.1B", label: "invested since 2006" },
-    { value: "40M+", label: "sqm of land" },
-    { value: "4", label: "projects" },
+    { value: "$3.1B", label: "invested since 2006", scene: "/images/egypt/scene-lagoon.webp", card: "/images/egypt/card-experience-center.webp" },
+    { value: "40M+", label: "sqm of land", scene: "/images/egypt/scene-masterplan.webp", card: "/images/egypt/card-marina.webp" },
+    { value: "4", label: "projects", scene: "/images/egypt/scene-tower.webp", card: "/images/egypt/card-lighthouse.webp" },
   ],
-  photos: [
-    { src: "/images/about/a-lagoon-villas.webp", alt: "Villas on the islands of the lagoon" },
-    { src: "/images/about/a-town-square.webp", alt: "The town square, with its arcades and shaded lawn" },
-  ],
+  // the photo of the first new layout (QdEgyptEditorial, off the page)
+  photo: { src: "/images/about/a-lagoon-villas.webp", alt: "Villas on the islands of the lagoon" },
 };
 
 /** UI / Section / Landmark Reveal (10979:18395) */

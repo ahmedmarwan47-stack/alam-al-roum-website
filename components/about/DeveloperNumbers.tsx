@@ -2,6 +2,7 @@
 import { useEffect, useRef } from "react";
 import { gsap, reducedMotion } from "@/lib/gsap";
 import { blurIn, BLOCK_FROM, whenSectionEnters } from "@/components/reveal/letters";
+import { countUp } from "@/components/reveal/count-up";
 import RevealText from "@/components/reveal/RevealText";
 import { developerNumbers as N } from "@/lib/about/a-content";
 
@@ -14,35 +15,15 @@ import { developerNumbers as N } from "@/lib/about/a-content";
  * it at once; with reduced motion the figures simply show.
  */
 
-/** "$39B" → prefix "$", number 39, suffix "B"; decimals and thousands separators are kept too. */
-const parse = (v: string) => {
-  const m = v.match(/^([^\d]*)([\d.,]+)(.*)$/);
-  if (!m) return null;
-  const dec = m[2].includes(".") ? m[2].split(".")[1].length : 0;
-  return { pre: m[1], n: parseFloat(m[2].replace(/,/g, "")), dec, group: m[2].includes(","), post: m[3] };
-};
-const fmt = (p: NonNullable<ReturnType<typeof parse>>, x: number) =>
-  p.pre + x.toLocaleString("en-US", { minimumFractionDigits: p.dec, maximumFractionDigits: p.dec, useGrouping: p.group }) + p.post;
-
 export default function DeveloperNumbers() {
   const root = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = root.current; if (!el || reducedMotion()) return;
     const blocks = el.querySelectorAll("[data-fig]");
     gsap.set(blocks, { ...BLOCK_FROM });
-    const counters = [...el.querySelectorAll<HTMLElement>("[data-count]")].map((c) => ({ c, p: parse(c.dataset.count!) }));
-    counters.forEach(({ c, p }) => { if (p) c.textContent = fmt(p, 0); });
-    const tweens: gsap.core.Tween[] = [];
-    const stop = whenSectionEnters(el, () => {
-      blurIn(blocks, { delay: 0.25, stagger: 0.12 });
-      counters.forEach(({ c, p }, k) => {
-        if (!p) return;
-        const o = { x: 0 };
-        tweens.push(gsap.to(o, { x: p.n, duration: 2, delay: 0.45 + k * 0.12, ease: "power2.out",
-          onUpdate: () => { c.textContent = fmt(p, o.x); }, onComplete: () => { c.textContent = c.dataset.count!; } }));
-      });
-    });
-    return () => { stop(); tweens.forEach((t) => t.kill()); counters.forEach(({ c }) => { c.textContent = c.dataset.count!; }); };
+    const count = countUp(el);
+    const stop = whenSectionEnters(el, () => { blurIn(blocks, { delay: 0.25, stagger: 0.12 }); count.play(); });
+    return () => { stop(); count.reset(); };
   }, []);
   return (
     <section ref={root} aria-labelledby="developer-numbers-title" className="bg-limestone-50 py-12 container-x lg:py-20">

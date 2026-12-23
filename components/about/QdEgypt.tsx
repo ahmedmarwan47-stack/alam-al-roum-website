@@ -1,73 +1,92 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { gsap, reducedMotion } from "@/lib/gsap";
-import { blurIn, BLOCK_FROM, photoIn, PHOTO_FROM, whenSectionEnters } from "@/components/reveal/letters";
+import { blurIn, BLOCK_FROM, onceInView } from "@/components/reveal/letters";
 import RevealText from "@/components/reveal/RevealText";
 import { qdEgypt as E } from "@/lib/about/a-content";
 import { srcSet } from "@/lib/img";
 
+/** The scroll in screens: a hold, the second figure wipes in, a hold, the third wipes in, a last hold. */
+const BEATS = [0.2, 0.8, 0.2, 0.8, 0.3];
+const EXTRA = BEATS.reduce((a, b) => a + b, 0);
+/** When each figure starts to come in (the first is there from the start). */
+const START = [0, BEATS[0], BEATS[0] + BEATS[1] + BEATS[2]];
+const HIDDEN = "inset(100% 0% 0% 0%)", SHOWN = "inset(0% 0% 0% 0%)";
+
 /**
- * Qatari Diar Egypt (Figma 11705:10609, 19 Nov; it replaces "A fully integrated coastal city"). On Limestone: on the
- * left the copper Qatari Diar mark (96), the tag and the heading; on the right, their feet aligned, the paragraph and
- * the three figures (48 / 56 with a 16 px label, 48 apart; three equal columns on a phone). Below, two photos side by
- * side (96 under the copy from lg, 19 Nov: Figma's 40 sat too close to the text; 64 on tablets, 48 on phones), each
- * half the content width less the 60 gap (666 × 756 at 1512): the lagoon villas and the town square, the right one
- * 56 lower (19 Nov: the stagger "A fully integrated coastal city" had).
- * Motion: the copy and the figures blur in; each photo opens with the site's photo sweep as the pair arrives, the right
- * one a beat later. 19 Nov: only the two photos are tied to the scroll, and they move towards each other: the pair
- * arrives with twice its stagger (the left photo half of it higher, the right one half of it lower) and closes in on
- * the resting stagger as it reaches the middle of the screen, never aligning. The copy and the pictures inside their
- * frames stay still.
+ * Qatari Diar Egypt, a full-screen scene (23 Dec, the owner's pick, after the place section of springs.estate). The
+ * screen holds while the three figures pass, one step each: the next photo wipes up over the whole screen and, at the
+ * same rate, the next photo, figure and label wipe up over the card, which never moves. The mark, the title and the
+ * paragraph stay put over the photos, on a Deep Sea shade. From lg the card stands on the right (360 wide, the photo
+ * square, the figure 80 / 88) with the copy at its foot on the left; below lg the copy is at the top and the card a
+ * low one at the foot of the screen, so the photo shows between them.
+ * The stage is sticky (as ScrollStory), so no pin spacer; it is as tall as the large viewport, with its content in the
+ * small one, so nothing jumps or uncovers as a phone's address bar comes and goes. Every photo drifts slowly up inside
+ * its layer while it is on screen. Scrubbed, so it plays backwards on the way up. With reduced motion nothing holds or
+ * wipes: the first photo, the copy and the three figures as three low cards.
  */
 export default function QdEgypt() {
   const root = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = root.current; if (!el || reducedMotion()) return;
-    const frames = el.querySelectorAll<HTMLElement>("[data-frame]"), blocks = el.querySelectorAll("[data-fig]");
-    gsap.set(frames, { ...PHOTO_FROM }); gsap.set(blocks, { ...BLOCK_FROM });
-    // the pair rests staggered (the right one 56 lower at 1512, set in the markup); it arrives with twice that stagger,
-    // the extra shared out between the two (the left one higher, the right one lower), and the two close in on the
-    // resting stagger as the pair reaches the middle of the screen, never aligning
-    const off = () => Math.min(56, Math.max(16, innerWidth * 0.037));
-    const meet = { trigger: el.querySelector("[data-pair]"), start: "top bottom", end: "center center", scrub: true, invalidateOnRefresh: true };
+    const card = el.querySelector("[data-card]")!;
+    gsap.set(card, { ...BLOCK_FROM });
+    let shown: gsap.core.Tween | undefined;
+    const stop = onceInView(card, "top 90%", () => { shown = blurIn(card, { delay: 0.1 }); });
     const ctx = gsap.context(() => {
-      frames.forEach((f, k) => gsap.fromTo(f.parentElement, { y: () => (k === 0 ? -0.5 : 0.5) * off() }, { y: 0, ease: "none", scrollTrigger: { ...meet } }));
+      const scenes = gsap.utils.toArray<HTMLElement>("[data-scene]"), steps = gsap.utils.toArray<HTMLElement>("[data-step]");
+      const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.5, invalidateOnRefresh: true } });
+      scenes.forEach((s, k) => {
+        const from = START[k], wipe = BEATS[1];
+        if (k > 0) {
+          tl.fromTo([s, steps[k]], { clipPath: HIDDEN }, { clipPath: SHOWN, duration: wipe }, from)
+            .fromTo(steps[k].querySelector("img"), { scale: 1.16 }, { scale: 1, duration: wipe }, from);
+        }
+        // drawn 116 % tall and moved 6 % of that either way: never an edge
+        const until = k < scenes.length - 1 ? START[k + 1] + wipe : EXTRA;
+        tl.fromTo(s.querySelector("img"), { yPercent: 6 }, { yPercent: -6, duration: until - from }, from);
+      });
     }, el);
-    const stopCopy = whenSectionEnters(el, () => blurIn(blocks, { delay: 0.2, stagger: 0.1 }));
-    const stopPhotos = whenSectionEnters(frames[0], () => frames.forEach((f, k) => photoIn(f, null, { delay: 0.2 + k * 0.2 })));
-    return () => { stopCopy(); stopPhotos(); ctx.revert(); gsap.set(frames, { clearProps: "clipPath,filter" }); gsap.set(blocks, { clearProps: "all" }); };
+    return () => { stop(); shown?.kill(); ctx.revert(); gsap.set(card, { clearProps: "all" }); };
   }, []);
   return (
-    <section ref={root} aria-labelledby="qd-egypt-title" className="overflow-hidden bg-limestone-50 py-12 text-deepsea-500 container-x lg:py-20">
-      <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:gap-20">
-        <div className="flex flex-col items-start gap-4 lg:basis-1/2 lg:flex-none">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img data-fig src={E.logo} alt="Qatari Diar" width={96} height={96} className="size-16 md:size-20 lg:size-24" />
-          <div className="flex flex-col gap-3">
-            <RevealText text={E.tag} className="t-label l-tag" />
-            <div id="qd-egypt-title"><RevealText as="h2" text={E.title} className="t-heading hd-48" delay={0.05} /></div>
+    <section ref={root} aria-labelledby="qd-egypt-title" data-nav="light" data-no-blur className="relative bg-deepsea-900 text-limestone-50 motion-safe:h-[calc(100lvh+var(--extra)*100svh)]"
+      style={{ "--extra": EXTRA } as CSSProperties}>
+      <div className="relative overflow-hidden motion-safe:sticky motion-safe:top-0 motion-safe:h-lvh">
+        {E.figures.map((f, k) => (
+          <div key={f.scene} data-scene className={`absolute inset-0 overflow-hidden ${k > 0 ? "motion-safe:[clip-path:inset(100%_0_0_0)] motion-reduce:hidden" : ""}`}>
+            {/* sizes: the photos (about 1.8 : 1) cover the screen's height too, so they need far more than its width;
+                phones settle for the 2400 copy */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img data-no-blur src={f.scene} srcSet={srcSet(f.scene, [2400])} sizes="(max-width: 1023px) max(100vw, 85vh), max(100vw, 210vh)" alt="" loading="lazy" className="absolute inset-x-0 top-[-8%] h-[116%] w-full object-cover will-change-transform" />
+          </div>))}
+        <div aria-hidden className="egypt-shade absolute inset-0" />
+        <div className="relative flex min-h-svh flex-col justify-between gap-10 pb-6 pt-24 container-x motion-safe:h-svh md:pb-10 lg:flex-row lg:items-center lg:justify-center lg:py-20">
+          <div className="flex w-full flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-20 max-lg:contents">
+            <div className="flex max-w-[520px] flex-col items-start gap-4 lg:gap-6">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={E.logo} alt="Qatari Diar" width={80} height={80} className="size-14 md:size-16 lg:size-20" />
+              <div className="flex flex-col gap-2 lg:gap-3">
+                <RevealText text={E.tag} className="t-label l-tag" />
+                <div id="qd-egypt-title"><RevealText as="h2" text={E.title} className="t-heading hd-32" delay={0.05} /></div>
+              </div>
+              <RevealText text={E.body} className="t-body b-18 text-limestone-50/85" delay={0.1} />
+            </div>
+            <ul data-card className="relative flex-none overflow-hidden rounded-lg max-lg:w-full max-lg:max-w-[480px] md:max-lg:self-end lg:mr-[7%] lg:w-[360px] lg:motion-reduce:w-[440px] motion-reduce:flex motion-reduce:flex-col motion-reduce:gap-2">
+              {E.figures.map((f, k) => (
+                <li key={f.label} data-step className={`flex items-stretch gap-4 bg-deepsea-500 p-3 lg:motion-safe:flex-col lg:motion-safe:gap-6 lg:motion-safe:p-5 motion-reduce:rounded-lg ${k > 0 ? "motion-safe:absolute motion-safe:inset-0 motion-safe:[clip-path:inset(100%_0_0_0)]" : ""}`}>
+                  <div className="size-28 flex-none overflow-hidden md:size-32 lg:motion-safe:h-[min(320px,36svh)] lg:motion-safe:w-full">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img data-no-blur src={f.card} alt="" loading="lazy" className="h-full w-full object-cover" />
+                  </div>
+                  <div className="flex min-w-0 flex-1 flex-col justify-between lg:motion-safe:gap-6">
+                    <span className="t-text x-80">{f.value}</span>
+                    <span className="t-body b-16 text-right text-limestone-50/80 max-md:text-[14px] max-md:leading-5">{f.label}</span>
+                  </div>
+                </li>))}
+            </ul>
           </div>
         </div>
-        <div className="flex min-w-0 flex-1 flex-col gap-6">
-          <RevealText text={E.body} className="t-body b-18 text-limestone-800" delay={0.1} />
-          <ul className="grid grid-cols-3 gap-4 md:flex md:gap-12">
-            {E.figures.map((f) => (
-              <li key={f.label} data-fig className="flex flex-col gap-1">
-                <span className="t-heading hd-48">{f.value}</span>
-                <span className="t-body b-16 text-limestone-800">{f.label}</span>
-              </li>))}
-          </ul>
-        </div>
-      </div>
-      <div data-pair className="mt-12 grid grid-cols-2 items-start gap-3 md:mt-16 md:gap-6 lg:mt-24 lg:gap-[60px]">
-        {E.photos.map((p, k) => (
-          <div key={p.src} className={`will-change-transform ${k === 1 ? "mt-[clamp(16px,3.7vw,56px)]" : ""}`}>
-            <div data-frame className="relative aspect-[666/756] overflow-hidden">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img data-no-blur src={p.src} srcSet={srcSet(p.src)} alt={p.alt} loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover" />
-            </div>
-          </div>))}
       </div>
     </section>
   );

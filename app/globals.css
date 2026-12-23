@@ -278,6 +278,9 @@ html.js [data-reveal-img] { visibility: hidden; }
 .hero-page-shade { background: linear-gradient(0deg, rgb(1 15 26 / .56) 0%, rgb(1 15 26 / .32) 30%, rgb(1 15 26 / 0) 58%); }
 /* PageHero at full bleed: the shade is held across the copy column (gutter + 600 px) and clears to the right */
 .hero-side-shade { background: linear-gradient(90deg, rgb(1 15 26 / .86) 0, rgb(1 15 26 / .66) calc(var(--gutter) + 600px), rgb(1 15 26 / 0) calc(var(--gutter) + 1000px)); }
+/* Qatari Diar Egypt (23 Dec): under the copy, from the left on desktop, from the top below lg */
+.egypt-shade { background: linear-gradient(90deg, rgb(1 15 26 / .78) 0, rgb(1 15 26 / .6) calc(var(--gutter) + 480px), rgb(1 15 26 / 0) calc(var(--gutter) + 900px)); }
+@media (width < 64rem) { .egypt-shade { background: linear-gradient(180deg, rgb(1 15 26 / .8) 0%, rgb(1 15 26 / .62) 44%, rgb(1 15 26 / 0) 72%); } }
 @media (width < 48rem) { .hero-foot-shade { background: linear-gradient(0deg, rgb(1 15 26 / .82) 0%, rgb(1 15 26 / .64) 64%, rgb(1 15 26 / 0) 94%); } }
 
 @media (prefers-reduced-motion: reduce) { .btn * { transition: none !important; } }

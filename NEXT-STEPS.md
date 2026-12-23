@@ -27,6 +27,15 @@
    5.5 on phones. Off the page: "Behind the name" with its line on what the name means, the sailboat photo. The old
    sections' files are kept, unused, until this is approved: CoinReveal, a-coin-stage, HistoryTrack, CoastHistory,
    FramedPhoto. The menu bar now re-reads its background for 1.5 s after a scroll, while scrubbed scenes settle.
+12. **About, Qatari Diar Egypt (Leila and Mark, #59; 23 Dec):** a full-screen scene after springs.estate (the owner's pick):
+   the screen holds for about two more screens of scroll while three photos wipe up behind a fixed card, and the card's
+   photo, figure and label wipe with them ($3.1B, 40M+, 4). Title 48 → 32 px. **Photos:** all six show Alam Al Roum
+   (`public/images/egypt`, made by `scripts/egypt-photos.py`). The lagoon, masterplan and lighthouse scenes were upscaled to
+   3840 px with Real-ESRGAN (the lagoon render held only about 1475 px of real detail): **ask the client for the lagoon
+   render at full size.** The lighthouse scene is a widened, generated version of the official render. Ask Qatari Diar for photos of
+   its four Egypt projects for the third step (`qdEgypt.figures` in lib/about/a-content.ts). The quieter first version (one portrait photo, after lenvalproperties.com)
+   is kept, unused, in `QdEgyptEditorial.tsx` until this one is approved. References: `local-assets/references-qd-egypt/`.
+   The count-up in Qatari Diar in numbers now lives in `components/reveal/count-up.ts`.
 - Before / after shots: `local-assets/review-22dec/`.
 
 ## Review fixes — 10 Nov 2026 (Malak's prototype comments)

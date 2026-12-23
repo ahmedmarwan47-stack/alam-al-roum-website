@@ -141,7 +141,7 @@ export default function Nearby() {
       {/* the map runs edge to edge at every size (9 Nov); below lg only the title keeps the gutter */}
       <div className="relative">
         {/* below lg above the map; lg over the map at the bottom left (Figma), on the desert */}
-        <div className="flex flex-col gap-5 px-[var(--gutter)] pb-8 lg:px-0 lg:pointer-events-none lg:absolute lg:bottom-[7%] lg:left-[var(--gutter)] lg:z-10 lg:gap-3 lg:pb-0">
+        <div className="flex flex-col gap-5 px-[var(--gutter)] pb-8 pt-12 lg:px-0 lg:pt-0 lg:pointer-events-none lg:absolute lg:bottom-[7%] lg:left-[var(--gutter)] lg:z-10 lg:gap-3 lg:pb-0">
           <RevealText text={N.tag} className="t-label l-tag text-deepsea-500" />
           <RevealText as="h2" text={N.title} className="t-heading hd-48 text-deepsea-500" delay={0.05} />
         </div>
