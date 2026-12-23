@@ -5,10 +5,12 @@ import { onceInView } from "@/components/reveal/letters";
 import { gsap, reducedMotion } from "@/lib/gsap";
 
 // Qatari Diar's own figures, as of 2025 (qataridiar.com/about-us and /egypt; updated 18 Nov from 42 projects and $35Bn)
+// 23 Dec: the figure is said once, by the big number, so the titles are words only; each must read on from its number
+// (the third names the unit: 39 / Billion USD portfolio)
 const STATS = [
-  { n: "20", title: ["20 Years", "of building"], body: "Established in 2005 by the Qatar Investment Authority, with landmark destinations in 15 countries.", cta: "About Qatari Diar" },
-  { n: "41", title: ["41 Investment", "projects"], body: "Cities, districts and resorts delivered or underway, from Lusail to the Mediterranean shore of Alam Al Roum.", cta: "Our projects" },
-  { n: "39", title: ["$39Bn Global", "portfolio"], body: "Around USD 39 billion of investment and assets under management, with USD 3.1 billion invested in Egypt since 2006.", cta: "Investment in Egypt" },
+  { n: "20", title: "Years of building", body: "Established in 2005 by the Qatar Investment Authority, with landmark destinations in 15 countries.", cta: "About Qatari Diar" },
+  { n: "41", title: "Investment projects", body: "Cities, districts and resorts delivered or underway, from Lusail to the Mediterranean shore of Alam Al Roum.", cta: "Our projects" },
+  { n: "39", title: "Billion USD portfolio", body: "Around USD 39 billion of investment and assets under management, with USD 3.1 billion invested in Egypt since 2006.", cta: "Investment in Egypt" },
 ];
 const INTRO = {
   title: "Built by Qatari Diar",
@@ -41,7 +43,7 @@ export default function QatariDiarNumbers() {
             <article key={x.n} className="flex flex-col gap-4 py-8 first:pt-0 last:pb-0 md:gap-5 md:py-0 lg:gap-6">
               <Numeral n={x.n} delay={k * 0.1} />
               <div className="flex flex-col gap-1 md:gap-2 lg:gap-3">
-                <RevealText as="h3" text={x.title.join(" ")} className="t-heading hd-32 text-deepsea-500" delay={k * 0.08} />
+                <RevealText as="h3" text={x.title} className="t-heading hd-32 text-deepsea-500" delay={k * 0.08} />
                 <RevealText text={x.body} className="t-body b-16 text-limestone-800 max-md:text-[14px] max-md:leading-5" delay={0.1 + k * 0.08} />
               </div>
             </article>))}
@@ -56,8 +58,8 @@ const ROLL = 4;   // how many places each digit rolls before it settles (18 Nov:
 const at = (i: number) => ({ yPercent: (-i * 100) / (10 * REPS) });
 
 /**
- * A two-digit Möbius numeral, plain Deep Sea digits: 120 / 96 on phones, 136 / 108 from 768, 144 / 116 from 1280 and
- * 160 / 128 from 1440 (22 Dec: smaller on desktop, was 180 at 1024 and 220 from 1280). The last step is in rem: a px
+ * A two-digit numeral, plain Deep Sea digits in regular weight: 104 / 84 on phones, 120 / 96 from 768, 128 / 104 from
+ * 1280 and 136 / 108 from 1440 (23 Dec: was bold, 120 / 136 / 144 / 160). The last step is in rem: a px
  * breakpoint is sorted before Tailwind's own rem ones, so xl would win over it.
  * Each digit is a column of 0–9 three times over; it rests on the middle turn (the figure, also the server render).
  * As soon as the numeral comes into view each digit rolls up the last four places to its figure (1.8 s, power2.out:
@@ -79,7 +81,7 @@ function Numeral({ n, delay = 0 }: { n: string; delay?: number }) {
   }, [n, delay]);
   return (
     // the small negative margin takes up the first digit's own side bearing, so the number starts on the words' edge
-    <div ref={box} data-no-blur className="-ml-[0.03em] font-bold tabular-nums tracking-[-0.03em] text-deepsea-500 text-[120px] leading-[96px] md:text-[136px] md:leading-[108px] xl:text-[144px] xl:leading-[116px] min-[90rem]:text-[160px] min-[90rem]:leading-[128px]">
+    <div ref={box} data-no-blur className="-ml-[0.03em] font-normal tabular-nums tracking-[-0.03em] text-deepsea-500 text-[104px] leading-[84px] md:text-[120px] md:leading-[96px] xl:text-[128px] xl:leading-[104px] min-[90rem]:text-[136px] min-[90rem]:leading-[108px]">
       <span aria-hidden className="flex h-[1lh]">
         {digits.map((d, k) => (
           // a window one line tall; clipped top and bottom only, so a wide digit may run into its neighbour's column
